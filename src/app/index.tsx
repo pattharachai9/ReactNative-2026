@@ -14,6 +14,18 @@ export default function Index() {
           <Text style={styles.linkText}>{item.toUpperCase()}</Text>
         </Link>
       ))}
+
+      {/* เพิ่มปุ่มลิงก์ไปหน้า Resort */}
+      <Link href="/resort" style={styles.link}>
+        <Text style={styles.linkText}>Resort</Text>
+      </Link>
+
+      <Link
+        href="/health"
+        style={[styles.link, { backgroundColor: "#e83e8c" }]}
+      >
+        <Text style={[styles.linkText, { color: "white" }]}>Health</Text>
+      </Link>
     </ScrollView>
   );
 }
