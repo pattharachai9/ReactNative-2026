@@ -1,91 +1,46 @@
-import React, { useEffect, useState } from "react";
-import {
-  FlatList,
-  Image,
-  StyleProp,
-  Text,
-  View,
-  ViewStyle,
-} from "react-native";
+import { useEffect, useState } from "react";
+import { FlatList, Image, Text, View } from "react-native";
 
-type EventItem = {
-  id: string;
-  title: string;
-  uri: string;
-  month: string;
-  date: string;
-  datetime: string;
-  place: string;
-};
+export default function Event(props: any) {
+  const [onlineEvents, setOnlineEvents] = useState<any[]>([]);
 
-type EventProps = {
-  style?: StyleProp<ViewStyle>;
-};
-
-export default function Event({ style }: EventProps) {
-  const [events, setEvents] = useState<EventItem[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const loadOnlineEvents = async () => {
+    try {
+      let promise = await fetch(
+        "https://raw.githubusercontent.com/arc6828/myreactnative/master/assets/json/events.json",
+      );
+      let data = await promise.json();
+      console.log("Load Events : ", data);
+      setOnlineEvents(data);
+    } catch (error) {
+      console.log("ERROR : ", error);
+    }
+  };
 
   useEffect(() => {
-    let isMounted = true;
-
-    fetch(
-      "https://raw.githubusercontent.com/arc6828/myreactnative/master/assets/json/events.json"
-    )
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Request failed with status ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data: EventItem[]) => {
-        if (isMounted) {
-          setEvents(data);
-        }
-      })
-      .catch((fetchError: unknown) => {
-        if (isMounted) {
-          setError(
-            fetchError instanceof Error
-              ? fetchError.message
-              : "Unable to load events."
-          );
-        }
-      });
-
-    return () => {
-      isMounted = false;
-    };
+    loadOnlineEvents();
   }, []);
 
   return (
-    <View style={style}>
+    <View style={props.style}>
       <Text style={{ fontSize: 20 }}>Up Coming Events</Text>
-      <Text style={{ color: "grey" }}>
-        What&apos;s the Worst That Could Happen
-      </Text>
-
-      {error ? (
-        <Text accessibilityRole="alert" style={{ color: "red", marginTop: 15 }}>
-          Unable to load events: {error}
-        </Text>
-      ) : (
-        <FlatList
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ marginTop: 15 }}
-          data={events}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <View style={{ width: 300, marginRight: 10 }}>
+      <Text style={{ color: "grey" }}>What's the Worst That Could Happen</Text>
+      <FlatList
+        horizontal={true}
+        style={{ marginTop: 20 }}
+        data={onlineEvents}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item, index }) => {
+          return (
+            <View style={{ marginRight: 10 }}>
               <Image
-                source={{ uri: item.uri }}
                 style={{
-                  width: "100%",
-                  height: 110,
+                  width: 250,
+                  height: 150,
                   borderTopLeftRadius: 10,
                   borderTopRightRadius: 10,
                 }}
+                source={{ uri: item.uri }}
               />
               <View
                 style={{
@@ -93,42 +48,39 @@ export default function Event({ style }: EventProps) {
                   borderBottomLeftRadius: 10,
                   borderBottomRightRadius: 10,
                   borderWidth: 1,
-                  borderColor: "#cccccc",
-                  backgroundColor: "#ffffff",
+                  borderColor: "grey",
+                  backgroundColor: "white",
+                  width: 250,
                 }}
               >
-                <View style={{ padding: 10 }}>
-                  <Text
-                    style={{
-                      fontSize: 16,
-                      color: "red",
-                      textAlign: "center",
-                    }}
-                  >
+                {/* ส่วนแสดงเดือนและวันที่ */}
+                <View style={{ padding: 10, alignItems: "center" }}>
+                  <Text style={{ fontSize: 15, color: "red" }}>
                     {item.month}
                   </Text>
-                  <Text
-                    style={{
-                      fontSize: 20,
-                      color: "black",
-                      textAlign: "center",
-                    }}
-                  >
+                  <Text style={{ fontSize: 15, color: "grey" }}>
                     {item.date}
                   </Text>
                 </View>
+
+                {/* ส่วนแสดงชื่อ, วันเวลา, สถานที่ */}
                 <View style={{ padding: 10, flex: 1 }}>
-                  <Text style={{ fontSize: 16, color: "black" }}>
+                  <Text
+                    style={{ fontSize: 15, color: "black" }}
+                    numberOfLines={1}
+                  >
                     {item.title}
                   </Text>
                   <Text style={{ color: "grey" }}>{item.datetime}</Text>
-                  <Text style={{ color: "grey" }}>{item.place}</Text>
+                  <Text style={{ color: "grey" }} numberOfLines={1}>
+                    {item.place}
+                  </Text>
                 </View>
               </View>
             </View>
-          )}
-        />
-      )}
+          );
+        }}
+      />
     </View>
   );
 }

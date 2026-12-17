@@ -1,56 +1,71 @@
-import { Link } from 'expo-router';
-import { ScrollView, StyleSheet, Text } from 'react-native';
-import Event from '@/components/week6/Event';
+import { Link } from "expo-router";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import Event from "@/components/week6/Event";
 
 export default function Index() {
-  const exercises = [
-    'ex01', 'ex02', 'ex03', 'ex04', 'ex05', 'ex06',
-    'ex07', 'ex08', 'ex09', 'ex10', 'ex11', 'ex12',
-  ];
-
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      {exercises.map((item) => (
-        <Link key={item} href={`/${item}` as any} style={styles.link}>
-          <Text style={styles.linkText}>{item.toUpperCase()}</Text>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.actions}>
+        <Link href="/resort" style={[styles.button, styles.resortButton]}>
+          <Text style={styles.buttonText}>Resort</Text>
         </Link>
-      ))}
+        <Link href="/health" style={[styles.button, styles.healthButton]}>
+          <Text style={styles.buttonText}>Health</Text>
+        </Link>
 
-      {/* เพิ่มปุ่มลิงก์ไปหน้า Resort */}
-      <Link href="/resort" style={styles.link}>
-        <Text style={styles.linkText}>Resort</Text>
-      </Link>
+      </View>
+       <View style={styles.actions}>
+        <Link href="/home" style={[styles.button, styles.resortButton]}>
+          <Text style={styles.buttonText}>homeee</Text>
+        </Link>
+        
 
-      <Link
-        href="/health"
-        style={[styles.link, { backgroundColor: "#e83e8c" }]}
-      >
-        <Text style={[styles.linkText, { color: "white" }]}>Health</Text>
-      </Link>
-
-      <Event style={{ margin: 20, alignSelf: 'stretch' }} />
+      </View>
+    
+    
+      
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
+    flex: 1,
+    backgroundColor: "#f2f2f2",
+  },
+  content: {
     flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingVertical: 40,
-    gap: 10,
+    paddingTop: 0,
+    paddingBottom: 24,
   },
-  link: {
-    backgroundColor: '#4A90E2',
-    paddingVertical: 12,
-    width: 150,
-    borderRadius: 8,
-    textAlign: 'center',
+  actions: {
+    alignItems: "center",
+    gap: 12,
   },
-  linkText: {
-    color: '#FFFFFF',
+  button: {
+    width: 188,
+    minHeight: 58,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  resortButton: {
+    backgroundColor: "#4a90e2",
+  },
+  healthButton: {
+    backgroundColor: "#e83e8c",
+  },
+  buttonText: {
+    color: "#ffffff",
     fontSize: 18,
-    fontWeight: 'bold',
+    fontWeight: "bold",
+  },
+  events: {
+    marginTop: 40,
+    marginHorizontal: 25,
   },
 });
