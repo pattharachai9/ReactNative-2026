@@ -1,5 +1,6 @@
 import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, Text } from 'react-native';
+import Event from '@/components/week6/Event';
 
 export default function Index() {
   const exercises = [
@@ -26,6 +27,8 @@ export default function Index() {
       >
         <Text style={[styles.linkText, { color: "white" }]}>Health</Text>
       </Link>
+
+      <Event style={{ margin: 20, alignSelf: 'stretch' }} />
     </ScrollView>
   );
 }
